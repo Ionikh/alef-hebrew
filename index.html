@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Алеф: иврит с нуля</title>
+<meta name="claude:search" content="Игра для изучения иврита с нуля для русскоговорящих детей и подростков. Ученик проходит путь из уровней: буквы алфавита со звуками, огласовки, чтение слогов и темы слов с картинками, ивритом с огласовками и без, русской транскрипцией и первой буквой. Задания с выбором ответа, сборка слова из букв, повторение по интервалам, словарь и озвучка. Похоже на карточки и уровни в приложениях для изучения языков.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Алеф">
+<meta name="theme-color" content="#2148e0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Noto+Sans+Hebrew:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#ffffff;--ink:#141a3a;--mut:#5a6290;--blue:#2148e0;--blue-ink:#ffffff;--tint:#e9eeff;--card:#ffffff;--line:#d7ddf6;--sun:#ffcf33;--coral:#ff5b4f;--ok:#14883d;--okbg:#e3f8ea;--bad:#c81e45;--badbg:#ffe6ea}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1233;--ink:#eef1ff;--mut:#a9b1e0;--blue:#2f55f0;--tint:#16205a;--card:#141d52;--line:#2b367a;--ok:#5be08a;--okbg:#0f3a26;--bad:#ff8aa0;--badbg:#45122a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1233;--ink:#eef1ff;--mut:#a9b1e0;--blue:#2f55f0;--tint:#16205a;--card:#141d52;--line:#2b367a;--ok:#5be08a;--okbg:#0f3a26;--bad:#ff8aa0;--badbg:#45122a}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.he{font-family:"Noto Sans Hebrew","Arial Hebrew","SBL Hebrew",Arial,sans-serif;direction:rtl;unicode-bidi:isolate}
+.mut{color:var(--mut);font-size:14px}
+header{background:var(--blue);color:#fff}
+.top{max-width:880px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;padding:0}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sun);color:#141a3a;font:700 26px/1 "Noto Sans Hebrew",Arial,sans-serif}
+.logo span{font-weight:800;font-size:20px}
+#stats{margin-inline-start:auto;display:flex;gap:12px;font-weight:600;font-size:15px}
+body.in-lesson header{display:none}
+main{max-width:880px;margin:auto;padding:0 16px 40px}
+.hero{margin-inline:calc(50% - 50vw);background:var(--blue);color:#fff;padding:18px 16px 26px}
+.hero-in{max-width:848px;margin:auto}
+.hero h1{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:4px 0 8px;font-weight:800}
+.lead{font-size:17px;margin:0 0 14px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.big{min-height:52px;padding:12px 22px;border-radius:16px;border:0;background:var(--sun);color:#141a3a;font-weight:800;font-size:18px;box-shadow:0 4px 0 #c99a00}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 #c99a00}
+.big.alt{background:#fff;color:var(--blue);box-shadow:0 4px 0 #b8c4ff}
+.stage .big.alt,.result .big.alt{background:var(--tint);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.ghost{min-height:44px;padding:10px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.danger{border-color:var(--bad);color:var(--bad)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools button{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;font-weight:600}
+.path h2{font-size:18px;margin:26px 0 10px;color:var(--blue)}
+:root[data-theme=dark] .path h2{color:#9fb3ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .path h2{color:#9fb3ff}}
+.nodes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:10px}
+.node button{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:18px;border:2px solid var(--line);background:var(--card);text-align:start;min-height:68px}
+.node .ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--tint);font-size:26px;line-height:1}
+.node .ic .he{font-size:20px;font-weight:700;letter-spacing:1px}
+.node .nt{flex:1;font-weight:600;display:flex;flex-direction:column;line-height:1.25}
+.node small{font-weight:400;color:var(--mut);font-size:13px}
+.node.cur button{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 25%,transparent)}
+.node.cur .ic{background:var(--sun)}
+.node.done .ic{background:var(--okbg)}
+.node.locked button{opacity:.5;cursor:default}
+.stars{color:#e8a800;font-size:16px;letter-spacing:1px;white-space:nowrap}
+.go{color:var(--blue);font-weight:800}
+.soon{color:var(--mut);margin-top:22px}
+/* урок */
+.lbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 0;background:var(--bg)}
+.x{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:18px;flex:none}
+.prog{flex:1;height:14px;border-radius:9px;background:var(--tint);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--blue);border-radius:9px;transition:width .3s}
+.ll{font-size:13px;color:var(--mut);white-space:nowrap}
+.stage{padding:6px 0 30px}
+.note{background:var(--tint);border-radius:14px;padding:10px 14px;margin:0 0 12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;margin:0 0 14px;text-align:center}
+.pic{display:inline-grid;place-items:center;line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.pic.huge{font-size:96px;width:120px;height:120px}
+.pic.big{font-size:64px;width:84px;height:84px}
+.pic.mid{font-size:48px;width:60px;height:60px;flex:none}
+.pic.sm{font-size:26px;width:34px;height:34px;flex:none}
+.pic.opt-pic{font-size:46px;width:56px;height:56px}
+.pic.sw{border-radius:50%;border:3px solid var(--line)}
+.pic.sw.huge{width:104px;height:104px}.pic.sw.big{width:72px;height:72px}.pic.sw.sm{width:28px;height:28px}.pic.sw.opt-pic{width:48px;height:48px}.pic.sw.mid{width:52px;height:52px}
+.pic.svg svg{width:90%;height:90%}
+.hew{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 2px;flex-wrap:wrap}
+.wcard .hew .he{font-size:clamp(40px,10vw,58px);font-weight:600;line-height:1.35}
+.plain{color:var(--mut);font-size:15px}.plain .he{font-size:22px;color:var(--ink)}
+.tr{color:var(--blue);font-weight:600}
+:root[data-theme=dark] .tr{color:#9fb3ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tr{color:#9fb3ff}}
+.tr.big{font-size:26px;margin-top:2px}
+.ru{font-size:20px;font-weight:600;margin-top:2px}
+.first{margin-top:14px;padding-top:12px;border-top:2px dashed var(--line);color:var(--mut)}
+.fl{color:var(--ink)}.fl .he{font-size:26px;color:var(--coral);vertical-align:-3px;padding:0 2px}
+.say{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--tint);font-size:20px;flex:none}
+.huge-say{width:110px;height:110px;font-size:48px}
+.glyph{font-size:110px;line-height:1.1;font-weight:600;color:var(--blue)}
+:root[data-theme=dark] .glyph{color:#9fb3ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .glyph{color:#9fb3ff}}
+.uname{font-size:26px;font-weight:800}.uname .small{font-size:20px;font-weight:400;color:var(--mut)}
+.usnd{font-size:20px;color:var(--coral);font-weight:600}
+.tip{max-width:520px;margin:10px auto;color:var(--ink)}
+.ex{display:flex;align-items:center;gap:12px;justify-content:center;text-align:start;background:var(--tint);border-radius:16px;padding:10px;margin-top:10px}
+.ex>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ex .exw{font-size:32px;font-weight:600}
+.ex .tr{flex-basis:100%}
+.vtitle{font-size:24px;font-weight:800;margin-bottom:8px}
+.vrow{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;margin:6px 0}
+.vbig{font-size:46px;line-height:1.4;font-weight:600}
+.sim{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}.sim .glyph{font-size:84px}.sim .uname{font-size:18px}
+.nav{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.prompt{text-align:center;margin-bottom:14px}
+.ask{font-size:18px;font-weight:600;margin-top:8px}.ask.big{font-size:24px}
+.q-he{font-size:clamp(44px,11vw,64px);font-weight:600;line-height:1.35}
+.q-glyph{font-size:120px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{min-height:76px;padding:10px;border-radius:18px;border:2px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 3px 0 var(--line)}
+.opt:active{transform:translateY(2px);box-shadow:none}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt-he{font-size:30px;font-weight:600;line-height:1.4}
+.opt-glyph{font-size:46px;line-height:1.2;font-weight:600}
+.opt-ru{font-size:15px;color:var(--mut)}
+.opt-name{font-size:20px;font-weight:800}
+.opt-tr{font-size:22px;font-weight:600}
+.hint{display:none;color:var(--blue);font-size:15px}.hint.show{display:block}
+.hintb{margin-top:12px;width:100%}
+.slots{display:flex;justify-content:center;gap:6px;margin:6px 0 16px;flex-wrap:wrap}
+.slot{width:52px;height:62px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;font-size:36px;font-weight:600}
+.slot:not(:empty){border-style:solid;border-color:var(--ok);background:var(--okbg)}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;direction:rtl}
+.tile{width:58px;height:62px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:34px;font-weight:600;box-shadow:0 3px 0 var(--line)}
+.tile.used{visibility:hidden}
+.shake{animation:sh .35s;border-color:var(--bad)}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{position:sticky;bottom:0;margin:16px -16px 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:none;border-top:3px solid}
+.fb.on{display:flex;flex-direction:column;gap:8px}
+.fb.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.fb.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.fb>b{font-size:20px}
+.fbw{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink);font-size:17px}
+.fbw .he{font-size:26px;font-weight:600}
+.fbg{font-size:34px}
+.result{text-align:center}
+.bigstars{font-size:64px;letter-spacing:6px;color:var(--line)}.bigstars .on{color:#f2b600}
+.result h2{font-size:32px;margin:4px 0}
+.result .cta{justify-content:center}
+.result .card{text-align:start}
+/* страницы */
+.page{padding-top:12px}
+.ph{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ph h1{font-size:32px;margin:6px 0;line-height:1.1}
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;direction:rtl}
+.abtn{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;direction:ltr;min-height:96px}
+.abtn .he{font-size:38px;line-height:1.2;font-weight:600}
+.abtn small{font-size:13px}
+.abtn.got{border-color:var(--ok)}
+#ucard{margin-top:14px}
+.srch{display:flex;flex-direction:column;gap:4px;font-weight:600;margin:10px 0}
+input[type=search],input[type=text],select,textarea{font-size:16px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);width:100%;min-height:44px}
+.dl{list-style:none;padding:0;margin:0}
+.dl li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dw{display:flex;flex-direction:column;flex:1;line-height:1.3}.dw .he{font-size:24px;font-weight:600;text-align:start}
+.dr{flex:1;display:flex;flex-direction:column;font-size:15px}
+.lvl{color:var(--ok);font-size:11px;letter-spacing:2px}
+.set{text-align:start}.set h3{margin:0 0 6px}
+.row{display:flex;flex-direction:column;gap:4px;margin:12px 0;font-weight:600}
+.row.chk{flex-direction:row;align-items:center;gap:10px}
+.row.chk input{width:24px;height:24px;flex:none}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);max-width:min(92vw,520px);background:#141a3a;color:#fff;padding:12px 16px;border-radius:14px;transition:transform .25s;z-index:20;font-size:15px}
+#toast.on{transform:translate(-50%,0)}
+@media (max-width:420px){.pic.huge{font-size:80px;width:100px;height:100px}.glyph{font-size:96px}.opt-he{font-size:26px}.slot{width:44px;height:54px;font-size:30px}.tile{width:50px;height:56px;font-size:30px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><button class="logo" data-act="home" aria-label="На главную"><b>א</b><span>Алеф</span></button><div id="stats"></div></div></header>
+<main id="app"><p style="padding:30px 0">Загружаю игру…</p></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+/* Данные игры «Алеф». Каждая строка слова: картинка | иврит с огласовками | транскрипция (ЗАГЛАВНАЯ гласная = ударение) | перевод | [написание без огласовок, если оно отличается от простого снятия точек]
+   Картинка: эмодзи, либо c:#цвет (цветной круг), либо svg:имя (своя картинка). */
+var ALEF_DATA = (function () {
+
+  /* ---------- Буквы ---------- */
+  // k, буква, имя по-русски, звук, имя на иврите, пример (слово из списка), подсказка
+  var UNITS = [
+    ['alef', 'א', 'алеф', '', 'אָלֶף', 'אַרְיֵה', 'Сама не звучит. Читается гласная, которая стоит под ней или рядом: אָ — «а».'],
+    ['bet', 'בּ', 'бет', 'Б', 'בֵּית', 'בַּיִת', 'С точкой внутри — бет, звук Б.'],
+    ['vet', 'ב', 'вет', 'В', 'בֵית', 'גְּבִינָה', 'Та же буква без точки — вет, звук В. Встречается внутри слова: גְּבִינָה (гвина́ — сыр).'],
+    ['gimel', 'ג', 'гимель', 'Г', 'גִּימֶל', 'גְּלִידָה', 'Звук Г, как в слове «гора».'],
+    ['dalet', 'ד', 'далет', 'Д', 'דָּלֶת', 'דָּג', 'Звук Д. Справа сверху у неё острый уголок.'],
+    ['he', 'ה', 'hэй', 'H', 'הֵא', 'הַר', 'Лёгкий выдох, как английское h в слове hello. В конце слова обычно не слышна.'],
+    ['vav', 'ו', 'вав', 'В', 'וָו', 'וָרוֹד', 'Звук В. Ещё вав бывает гласной: וֹ — «о», וּ — «у».'],
+    ['zayin', 'ז', 'зайн', 'З', 'זַיִן', 'זְאֵב', 'Звук З. Похожа на гвоздик: головка торчит в обе стороны.'],
+    ['het', 'ח', 'хет', 'Х', 'חֵית', 'חָתוּל', 'Звук Х, как в слове «хлеб».'],
+    ['tet', 'ט', 'тет', 'Т', 'טֵית', 'טֶלֶפוֹן', 'Звук Т.'],
+    ['yod', 'י', 'йуд', 'Й', 'יוּד', 'יָד', 'Звук Й. Самая маленькая буква алфавита.'],
+    ['kaf', 'כּ', 'каф', 'К', 'כַּף', 'כֶּלֶב', 'С точкой внутри — каф, звук К.'],
+    ['chaf', 'כ', 'хаф', 'Х', 'כַף', 'עַכְבָּר', 'Без точки — хаф, звук Х. Пример внутри слова: עַכְבָּר (ахба́р — мышь).'],
+    ['lamed', 'ל', 'ламед', 'Л', 'לָמֶד', 'לִימוֹן', 'Звук Л. Единственная буква, которая поднимается выше строки.'],
+    ['mem', 'מ', 'мем', 'М', 'מֵם', 'מַיִם', 'Звук М.'],
+    ['nun', 'נ', 'нун', 'Н', 'נוּן', 'נָחָשׁ', 'Звук Н. Стоит на ровном основании.'],
+    ['samech', 'ס', 'самех', 'С', 'סָמֶךְ', 'סוּס', 'Звук С. Круглая и закрытая со всех сторон.'],
+    ['ayin', 'ע', 'айн', '', 'עַיִן', 'עֵץ', 'Сама не звучит, как алеф. Читается её гласная.'],
+    ['pe', 'פּ', 'пэй', 'П', 'פֵּא', 'פִּיל', 'С точкой внутри — пэй, звук П.'],
+    ['fe', 'פ', 'фэй', 'Ф', 'פֵא', 'קָפֶה', 'Без точки — фэй, звук Ф. Пример внутри слова: קָפֶה (кафе́ — кофе).'],
+    ['tsadi', 'צ', 'цади', 'Ц', 'צָדִי', 'צָב', 'Звук Ц.'],
+    ['kof', 'ק', 'куф', 'К', 'קוּף', 'קוֹף', 'Звук К, как у каф с точкой. Ножка уходит ниже строки.'],
+    ['resh', 'ר', 'рэйш', 'Р', 'רֵישׁ', 'רַכֶּבֶת', 'Звук Р. В Израиле его произносят горлом, немного «картаво».'],
+    ['shin', 'שׁ', 'шин', 'Ш', 'שִׁין', 'שֶׁמֶשׁ', 'Точка сверху справа — шин, звук Ш.'],
+    ['sin', 'שׂ', 'син', 'С', 'שִׂין', 'שִׂמְלָה', 'Точка сверху слева — син, звук С.'],
+    ['tav', 'ת', 'тав', 'Т', 'תָּו', 'תַּפּוּחַ', 'Звук Т, как у тет.'],
+    ['chafS', 'ך', 'хаф софи́т', 'Х', 'כַף סוֹפִית', 'מֶלֶךְ', 'Так пишут хаф в конце слова. «Софит» значит «конечная». Уходит ниже строки.'],
+    ['memS', 'ם', 'мем софи́т', 'М', 'מֵם סוֹפִית', 'יָם', 'Мем в конце слова: закрытый квадратик.'],
+    ['nunS', 'ן', 'нун софи́т', 'Н', 'נוּן סוֹפִית', 'לִימוֹן', 'Нун в конце слова: длинная палочка ниже строки.'],
+    ['feS', 'ף', 'фэй софи́т', 'Ф', 'פֵא סוֹפִית', 'כַּף', 'Фэй в конце слова: хвостик уходит вниз.'],
+    ['tsadiS', 'ץ', 'цади софи́т', 'Ц', 'צָדִי סוֹפִית', 'עֵץ', 'Цади в конце слова: хвостик уходит вниз.']
+  ];
+
+  var SIMILAR = [
+    [['bet', 'kaf'], 'ב — внизу прямой угол с «пяточкой». כ — внизу круглая.'],
+    [['dalet', 'resh', 'chafS'], 'ד — острый уголок. ר — плавно закруглена. ך — длинная, уходит ниже строки.'],
+    [['he', 'het', 'tav'], 'ה — левая ножка не касается крыши. ח — обе ножки держат крышу. ת — у левой ножки «сапожок».'],
+    [['vav', 'zayin', 'nunS'], 'ו — палочка с головкой. ז — головка торчит в обе стороны. ן — длинная, ниже строки.'],
+    [['samech', 'memS'], 'ס — круглая. ם — квадратная.'],
+    [['ayin', 'tsadi'], 'ע — две ветки, как латинская Y. צ — стоит на ровном основании.'],
+    [['gimel', 'nun'], 'ג — ножка выставлена влево. נ — лежит на ровном основании.']
+  ];
+
+  /* ---------- Огласовки ---------- */
+  var VOWELS = [
+    { k: 'a', marks: ['\u05B8', '\u05B7'], names: ['кама́ц', 'па́тах'], snd: 'а' },
+    { k: 'e', marks: ['\u05B5', '\u05B6'], names: ['цере́', 'сего́ль'], snd: 'е' },
+    { k: 'i', marks: ['\u05B4'], names: ['хи́рик'], snd: 'и' },
+    { k: 'o', marks: ['\u05B9'], names: ['хо́лам'], snd: 'о', extra: 'וֹ — тоже «о» (вав с точкой сверху)' },
+    { k: 'u', marks: ['\u05BB'], names: ['ку́буц'], snd: 'у', extra: 'וּ — тоже «у» (шу́рук: вав с точкой внутри)' }
+  ];
+
+  /* ---------- Слова ---------- */
+  var WORDS = {
+    hello: ['Привет!', 'Первые слова для разговора.', `
+🤗|שָׁלוֹם|шалОм|привет; мир
+✅|כֵּן|кен|да
+❌|לֹא|ло|нет
+🙏|תּוֹדָה|тодА|спасибо
+🤲|בְּבַקָּשָׁה|бевакашА|пожалуйста
+🌄|בּוֹקֶר טוֹב|бОкер тов|доброе утро
+🌇|עֶרֶב טוֹב|Эрев тов|добрый вечер
+🛌|לַיְלָה טוֹב|лАйла тов|спокойной ночи
+👋|לְהִתְרָאוֹת|лехитраОт|до свидания
+😀|מָה נִשְׁמָע|ма нишмА|как дела?
+🙇|סְלִיחָה|слихА|извини, извините
+🙂|בְּסֵדֶר|бесЕдер|нормально, в порядке`],
+
+    family: ['Семья', 'Самые близкие люди.', `
+👨|אַבָּא|Аба|папа
+👩|אִמָּא|Има|мама
+👦|יֶלֶד|йЕлед|мальчик
+👧|יַלְדָּה|ялдА|девочка
+👴|סַבָּא|сАба|дедушка
+👵|סָבְתָא|сАвта|бабушка
+👬|אָח|ах|брат
+👭|אָחוֹת|ахОт|сестра
+👶|תִּינוֹק|тинОк|малыш
+👨‍👩‍👧‍👦|מִשְׁפָּחָה|мишпахА|семья
+🤝|חָבֵר|хавЕр|друг
+💁‍♀️|חֲבֵרָה|хаверА|подруга`],
+
+    me: ['Я и ты', 'Кто, что и где. Обрати внимание: «ты» мальчику и девочке говорят по-разному.', `
+🙋|אֲנִי|анИ|я
+🧑|אַתָּה|атА|ты (мальчику)
+👩‍🦰|אַתְּ|ат|ты (девочке)
+🙎‍♂️|הוּא|hу|он
+🙎‍♀️|הִיא|hи|она
+👨‍👩‍👧|אֲנַחְנוּ|анАхну|мы
+👥|הֵם|hем|они
+❓|מָה|ма|что?
+🕵️|מִי|ми|кто?
+📍|אֵיפֹה|эйфО|где?
+🗓️|מָתַי|матАй|когда?
+🤔|לָמָּה|лАма|почему?`],
+
+    animals1: ['Животные', 'Домашние и лесные звери.', `
+🐶|כֶּלֶב|кЕлев|собака
+🐱|חָתוּל|хатУл|кошка, кот
+🐟|דָּג|даг|рыба
+🐦|צִיפּוֹר|ципОр|птица
+🐴|סוּס|сус|лошадь
+🐮|פָּרָה|парА|корова
+🐑|כִּבְשָׂה|кивсА|овца
+🐭|עַכְבָּר|ахбАр|мышь
+🐰|אַרְנָב|арнАв|кролик, заяц
+🐻|דּוֹב|дов|медведь
+🦁|אַרְיֵה|арьЕ|лев
+🐘|פִּיל|пил|слон`],
+
+    food1: ['Еда', 'Что лежит на столе.', `
+🍞|לֶחֶם|лЕхем|хлеб
+💧|מַיִם|мАйим|вода
+🥛|חָלָב|халАв|молоко
+🧀|גְּבִינָה|гвинА|сыр
+🥚|בֵּיצָה|бейцА|яйцо
+🍎|תַּפּוּחַ|тапУах|яблоко
+🍌|בָּנָנָה|банАна|банан
+🍊|תַּפּוּז|тапУз|апельсин
+🍇|עֲנָבִים|анавИм|виноград
+🍓|תּוּת|тут|клубника
+🍉|אֲבַטִּיחַ|аватИах|арбуз
+🍋|לִימוֹן|лимОн|лимон`],
+
+    colors: ['Цвета', 'Слова даны в мужском роде: так говорят о предмете мужского рода.', `
+🎨|צֶבַע|цЕва|цвет
+c:#e53935|אָדוֹם|адОм|красный
+c:#1e5bd8|כָּחוֹל|кахОл|синий, голубой
+c:#22a447|יָרוֹק|ярОк|зелёный
+c:#ffd400|צָהוֹב|цаhОв|жёлтый
+c:#111111|שָׁחוֹר|шахОр|чёрный
+c:#ffffff|לָבָן|лавАн|белый
+c:#ff8a00|כָּתוֹם|катОм|оранжевый
+c:#8e3bd1|סָגוֹל|сагОл|фиолетовый
+c:#ff8fc6|וָרוֹד|варОд|розовый
+c:#8b5a2b|חוּם|хум|коричневый
+c:#9aa0a6|אָפוֹר|афОр|серый`],
+
+    numbers: ['Числа', 'Так называют числа и так считают: «ахат, штайим, шалош…».', `
+0️⃣|אֶפֶס|Эфес|ноль
+1️⃣|אַחַת|Ахат|один
+2️⃣|שְׁתַּיִם|штАйим|два|שתיים
+3️⃣|שָׁלוֹשׁ|шалОш|три
+4️⃣|אַרְבַּע|Арба|четыре
+5️⃣|חָמֵשׁ|хамЕш|пять
+6️⃣|שֵׁשׁ|шеш|шесть
+7️⃣|שֶׁבַע|шЕва|семь
+8️⃣|שְׁמוֹנֶה|шмОне|восемь
+9️⃣|תֵּשַׁע|тЕша|девять
+🔟|עֶשֶׂר|Эсер|десять`],
+
+    animals2: ['Ещё животные', 'Насекомые, птицы и дикие звери.', `
+🐒|קוֹף|коф|обезьяна
+🐍|נָחָשׁ|нахАш|змея
+🐢|צָב|цав|черепаха
+🐸|צְפַרְדֵּעַ|цфардЕа|лягушка
+🦋|פַּרְפַּר|парпАр|бабочка
+🐝|דְּבוֹרָה|дворА|пчела
+🐜|נְמָלָה|немалА|муравей
+🐔|תַּרְנְגוֹלֶת|тарнегОлет|курица
+🦆|בַּרְוָז|барвАз|утка|ברווז
+🐺|זְאֵב|зеЭв|волк
+🦊|שׁוּעָל|шуАл|лиса
+🐪|גָּמָל|гамАл|верблюд`],
+
+    food2: ['Ещё еда', 'Сладкое, овощи и напитки.', `
+🍦|גְּלִידָה|глидА|мороженое
+🍫|שׁוֹקוֹלָד|шоколАд|шоколад
+🍰|עוּגָה|угА|торт, пирог
+🧂|מֶלַח|мЕлах|соль
+🍚|אוֹרֶז|Орез|рис
+🥗|סָלָט|салАт|салат
+🍕|פִּיצָה|пИца|пицца
+☕|קָפֶה|кафЕ|кофе
+🍵|תֵּה|те|чай
+🍯|דְּבַשׁ|дваш|мёд
+🍅|עַגְבָנִיָּה|агваниЯ|помидор|עגבנייה
+🥒|מְלָפְפוֹן|мелафефОн|огурец
+🥕|גֶּזֶר|гЕзер|морковь`],
+
+    body: ['Тело', 'Части тела и лица.', `
+🙆|רֹאשׁ|рош|голова
+😊|פָּנִים|панИм|лицо
+👁️|עַיִן|Айин|глаз
+👂|אוֹזֶן|Озен|ухо
+👃|אַף|аф|нос
+👄|פֶּה|пе|рот
+🦷|שֵׁן|шен|зуб
+💇‍♀️|שֵׂעָר|сеАр|волосы|שיער
+✋|יָד|яд|рука (кисть)
+🦵|רֶגֶל|рЕгел|нога
+👆|אֶצְבַּע|эцбА|палец
+❤️|לֵב|лев|сердце`],
+
+    home: ['Дом', 'Комнаты и вещи в доме.', `
+🏠|בַּיִת|бАйит|дом
+🚪|דֶּלֶת|дЕлет|дверь
+🪟|חַלּוֹן|халОн|окно
+svg:table|שׁוּלְחָן|шулхАн|стол
+🪑|כִּיסֵּא|кисЕ|стул
+🛏️|מִיטָּה|митА|кровать
+🍳|מִטְבָּח|митбАх|кухня
+🛁|אַמְבַּטְיָה|амбАтья|ванна, ванная
+🔑|מַפְתֵּחַ|мафтЕах|ключ
+💡|מְנוֹרָה|менорА|лампа
+🛋️|סַפָּה|сапА|диван
+⌚|שָׁעוֹן|шаОн|часы
+📺|טֶלֶוִיזְיָה|телевИзья|телевизор|טלוויזיה`],
+
+    school: ['Школа', 'Всё, что нужно на уроке.', `
+🏫|בֵּית סֵפֶר|бейт сЕфер|школа
+👨‍🏫|מוֹרֶה|морЕ|учитель
+👩‍🏫|מוֹרָה|морА|учительница
+🧑‍🎓|תַּלְמִיד|талмИд|ученик
+👩‍🎓|תַּלְמִידָה|талмидА|ученица
+📕|סֵפֶר|сЕфер|книга
+📓|מַחְבֶּרֶת|махбЕрет|тетрадь
+✏️|עִיפָּרוֹן|ипарОн|карандаш
+🖊️|עֵט|эт|ручка
+🎒|תִּיק|тик|сумка, рюкзак
+💻|מַחְשֵׁב|махшЕв|компьютер
+📚|שִׁיעוּר|шиУр|урок
+🏖️|חוּפְשָׁה|хуфшА|каникулы, отпуск`],
+
+    nature: ['Природа', 'Небо, погода и всё вокруг.', `
+☀️|שֶׁמֶשׁ|шЕмеш|солнце
+🌙|יָרֵחַ|ярЕах|луна
+⭐|כּוֹכָב|кохАв|звезда
+🌤️|שָׁמַיִם|шамАйим|небо|שמיים
+☁️|עָנָן|анАн|облако
+🌧️|גֶּשֶׁם|гЕшем|дождь
+❄️|שֶׁלֶג|шЕлег|снег
+🌬️|רוּחַ|рУах|ветер
+🌳|עֵץ|эц|дерево
+🌸|פֶּרַח|пЕрах|цветок
+🌊|יָם|ям|море
+⛰️|הַר|hар|гора
+🔥|אֵשׁ|эш|огонь`],
+
+    clothes: ['Одежда', 'Что надеть в школу и на улицу.', `
+👕|חוּלְצָה|хулцА|рубашка, футболка
+👖|מִכְנָסַיִם|михнасАйим|брюки, джинсы|מכנסיים
+👗|שִׂמְלָה|симлА|платье
+👟|נַעֲלַיִם|наалАйим|обувь|נעליים
+🧦|גַּרְבַּיִם|гарбАйим|носки|גרביים
+🧢|כּוֹבַע|кОва|шапка, кепка
+🧥|מְעִיל|меИл|пальто, куртка
+👓|מִשְׁקָפַיִם|мишкафАйим|очки|משקפיים
+🧣|צָעִיף|цаИф|шарф
+🧤|כְּפָפוֹת|кфафОт|перчатки`],
+
+    city: ['Город', 'Транспорт и места в городе.', `
+🚗|מְכוֹנִית|мехонИт|машина
+🚌|אוֹטוֹבּוּס|Отобус|автобус
+🚆|רַכֶּבֶת|ракЕвет|поезд
+✈️|מָטוֹס|матОс|самолёт
+⛵|סִירָה|сирА|лодка
+🚲|אוֹפַנַּיִם|офанАйим|велосипед|אופניים
+🛣️|רְחוֹב|рехОв|улица
+🏙️|עִיר|ир|город
+🏪|חֲנוּת|ханУт|магазин
+🏥|בֵּית חוֹלִים|бейт холИм|больница
+🚓|מִשְׁטָרָה|миштарА|полиция
+🦒|גַּן חַיּוֹת|ган хайОт|зоопарк`],
+
+    verbs1: ['Что я делаю', 'Глаголы в начальной форме: «есть», «пить», «играть». Почти все начинаются с ל.', `
+🍝|לֶאֱכוֹל|леэхОл|есть, кушать
+🥤|לִשְׁתּוֹת|лиштОт|пить
+😴|לִישׁוֹן|лишОн|спать
+🚶|לָלֶכֶת|лалЕхет|идти, ходить
+🏃|לָרוּץ|ларУц|бежать, бегать
+🎮|לְשַׂחֵק|лесахЕк|играть
+📖|לִקְרוֹא|ликрО|читать
+✍️|לִכְתּוֹב|лихтОв|писать
+🗣️|לְדַבֵּר|ледабЕр|говорить
+👀|לִרְאוֹת|лирОт|видеть
+🎧|לִשְׁמוֹעַ|лишмОа|слышать
+💕|לֶאֱהוֹב|леэhОв|любить`],
+
+    verbs2: ['Ещё действия', 'Новые глаголы для игр, школы и дома.', `
+🏊|לִשְׂחוֹת|лисхОт|плавать
+💃|לִרְקוֹד|лиркОд|танцевать
+🎤|לָשִׁיר|лашИр|петь
+🖍️|לְצַיֵּר|лецайЕр|рисовать|לצייר
+🧠|לִלְמוֹד|лилмОд|учиться, учить
+💼|לַעֲבוֹד|лаавОд|работать
+🥘|לְבַשֵּׁל|левашЕл|готовить (еду)
+😭|לִבְכּוֹת|ливкОт|плакать
+😂|לִצְחוֹק|лицхОк|смеяться
+🔓|לִפְתּוֹחַ|лифтОах|открывать
+🔒|לִסְגּוֹר|лисгОр|закрывать
+💺|לָשֶׁבֶת|лашЕвет|сидеть`],
+
+    adjectives: ['Какой?', 'Слова-признаки в мужском роде.', `
+🦕|גָּדוֹל|гадОл|большой
+🤏|קָטָן|катАн|маленький
+🦚|יָפֶה|яфЕ|красивый
+👍|טוֹב|тов|хороший
+👎|רַע|ра|плохой
+🥵|חַם|хам|горячий, жарко
+🥶|קַר|кар|холодный, холодно
+✨|חָדָשׁ|хадАш|новый
+🏚️|יָשָׁן|яшАн|старый (о вещи)
+😄|שָׂמֵחַ|самЕах|весёлый, радостный
+😞|עָצוּב|ацУв|грустный
+⚡|מָהִיר|маhИр|быстрый
+🐌|אִיטִּי|итИ|медленный
+💪|חָזָק|хазАк|сильный`],
+
+    time: ['Время', 'Дни, часы и «когда».', `
+🌞|יוֹם|йом|день
+🌃|לַיְלָה|лАйла|ночь
+🌅|בּוֹקֶר|бОкер|утро
+🌆|עֶרֶב|Эрев|вечер
+📅|הַיּוֹם|hайОм|сегодня
+⏭️|מָחָר|махАр|завтра
+⏮️|אֶתְמוֹל|этмОл|вчера
+🗒️|שָׁבוּעַ|шавУа|неделя
+📆|חוֹדֶשׁ|хОдеш|месяц
+🎆|שָׁנָה|шанА|год
+⏳|שָׁעָה|шаА|час
+⏱️|עַכְשָׁו|ахшАв|сейчас
+🕯️|שַׁבָּת|шабАт|суббота`],
+
+    people: ['Люди', 'Кто есть кто.', `
+🧔|אִישׁ|иш|мужчина
+👩‍🦱|אִשָּׁה|ишА|женщина|אישה
+🧒|יְלָדִים|йеладИм|дети
+🧑‍🤝‍🧑|אֲנָשִׁים|анашИм|люди
+🧑‍⚕️|רוֹפֵא|рофЕ|врач
+👮|שׁוֹטֵר|шотЕр|полицейский
+🧑‍🍳|טַבָּח|табАх|повар
+🚕|נַהָג|наhАг|водитель
+🧑‍🚒|כַּבַּאי|кабАй|пожарный
+🧑‍✈️|טַיָּס|таЯс|лётчик|טייס
+👑|מֶלֶךְ|мЕлех|король
+👸|מַלְכָּה|малкА|королева`],
+
+    fun: ['Игры и праздники', 'Спорт, музыка и подарки.', `
+⚽|כַּדּוּר|кадУр|мяч
+🥅|כַּדּוּרֶגֶל|кадурЕгел|футбол
+🏀|כַּדּוּרְסַל|кадурсАл|баскетбол
+🎲|מִשְׂחָק|мисхАк|игра
+🪆|בּוּבָּה|бубА|кукла
+🧸|צַעֲצוּעַ|цаацУа|игрушка
+🎵|מוּזִיקָה|мУзика|музыка
+🎶|שִׁיר|шир|песня
+🎬|סֶרֶט|сЕрет|фильм
+🖼️|תְּמוּנָה|тмунА|картинка, фото
+📜|סִיפּוּר|сипУр|рассказ, история
+🎁|מַתָּנָה|матанА|подарок
+🎂|יוֹם הוּלֶּדֶת|йом hулЕдет|день рождения`],
+
+    things: ['Вещи', 'Посуда и полезные вещи.', `
+🥃|כּוֹס|кос|стакан, чашка
+🍽️|צַלַּחַת|цалАхат|тарелка
+🥄|כַּף|каф|ложка
+🍴|מַזְלֵג|мазлЕг|вилка
+🔪|סַכִּין|сакИн|нож
+📱|טֶלֶפוֹן|телефОн|телефон
+🗺️|מַפָּה|мапА|карта
+💰|כֶּסֶף|кЕсеф|деньги
+✉️|מִכְתָּב|михтАв|письмо
+☂️|מִטְרִיָּה|митриЯ|зонтик|מטרייה
+✂️|מִסְפָּרַיִם|миспарАйим|ножницы|מספריים`],
+
+    aboutme: ['О себе', 'Фразы от лица девочки. Мальчик сказал бы некоторые из них иначе.', `
+💗|אֲנִי אוֹהֶבֶת|анИ оhЕвет|я люблю
+📛|קוֹרְאִים לִי|корИм ли|меня зовут
+🔢|אֲנִי בַּת שְׁתֵּים עֶשְׂרֵה|анИ бат штейм эсрЕ|мне 12 лет
+🏡|אֲנִי גָּרָה בְּרוּסְיָה|анИ гарА берУсья|я живу в России
+🤷‍♀️|אֲנִי לֹא יוֹדַעַת|анИ ло йодАат|я не знаю
+💬|אֲנִי מְדַבֶּרֶת רוּסִית|анИ медабЕрет рУсит|я говорю по-русски
+🇮🇱|אֲנִי לוֹמֶדֶת עִבְרִית|анИ ломЕдет иврИт|я учу иврит
+😋|אֲנִי רְעֵבָה|анИ реэвА|я голодна
+🚰|אֲנִי צְמֵאָה|анИ цмеА|я хочу пить
+🥰|תּוֹדָה רַבָּה|тодА рабА|большое спасибо
+🙋‍♀️|מָה שְׁלוֹמֵךְ|ма шломЕх|как ты? (девочке)
+👌|גַּם|гам|тоже`]
+  };
+
+  /* ---------- Путь ---------- */
+  var PATH = [
+    { stage: 'Ступень 1 · Буквы и первые слова' },
+    { id: 'L1', type: 'letters', title: 'Первые буквы', units: ['alef', 'bet', 'vet', 'gimel', 'dalet'] },
+    { id: 'hello', type: 'words' },
+    { id: 'L2', type: 'letters', title: 'Новые буквы', units: ['he', 'vav', 'zayin', 'het'] },
+    { id: 'family', type: 'words' },
+    { id: 'L3', type: 'letters', title: 'Ещё буквы', units: ['tet', 'yod', 'kaf', 'chaf', 'lamed'] },
+    { id: 'me', type: 'words' },
+    { id: 'L4', type: 'letters', title: 'Середина алфавита', units: ['mem', 'nun', 'samech', 'ayin'] },
+    { id: 'animals1', type: 'words' },
+    { id: 'L5', type: 'letters', title: 'Почти всё', units: ['pe', 'fe', 'tsadi', 'kof', 'resh'] },
+    { id: 'food1', type: 'words' },
+    { id: 'L6', type: 'letters', title: 'Последние буквы', units: ['shin', 'sin', 'tav'] },
+    { id: 'colors', type: 'words' },
+    { id: 'L7', type: 'letters', title: 'Конечные буквы', units: ['chafS', 'memS', 'nunS', 'feS', 'tsadiS'] },
+    { stage: 'Ступень 2 · Учусь читать' },
+    { id: 'V1', type: 'vowels', title: 'Огласовки' },
+    { id: 'numbers', type: 'words' },
+    { id: 'V2', type: 'reading', title: 'Читаю слоги и слова' },
+    { id: 'animals2', type: 'words' },
+    { id: 'L8', type: 'similar', title: 'Похожие буквы' },
+    { id: 'food2', type: 'words' },
+    { stage: 'Ступень 3 · Мой мир' },
+    { id: 'body', type: 'words' },
+    { id: 'home', type: 'words' },
+    { id: 'school', type: 'words' },
+    { id: 'nature', type: 'words' },
+    { id: 'clothes', type: 'words' },
+    { id: 'city', type: 'words' },
+    { stage: 'Ступень 4 · Действия и разговор' },
+    { id: 'verbs1', type: 'words' },
+    { id: 'verbs2', type: 'words' },
+    { id: 'adjectives', type: 'words' },
+    { id: 'time', type: 'words' },
+    { id: 'people', type: 'words' },
+    { id: 'fun', type: 'words' },
+    { id: 'things', type: 'words' },
+    { id: 'aboutme', type: 'words' }
+  ];
+
+  return { UNITS: UNITS, SIMILAR: SIMILAR, VOWELS: VOWELS, WORDS: WORDS, PATH: PATH };
+})();
+
+</script>
+<script>
+{
+  const D = ALEF_DATA;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const app = $('#app');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const rnd = n => Math.floor(Math.random() * n);
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  const pick = a => a[rnd(a.length)];
+
+  /* ---------- Иврит: служебное ---------- */
+  const MARK_RE = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/g;
+  const MARK1 = /[\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7]/;
+  const strip = s => s.replace(MARK_RE, '');
+  const stress = s => s.replace(/[АЕИОУЭЯЮЫ]/g, c => c.toLowerCase() + '\u0301');
+  const DAGESH = '\u05BC', SHIN_DOT = '\u05C1', SIN_DOT = '\u05C2';
+  const VOWEL_SND = { '\u05B8': 'а', '\u05B7': 'а', '\u05B2': 'а', '\u05B5': 'е', '\u05B6': 'е', '\u05B1': 'е', '\u05B4': 'и', '\u05B9': 'о', '\u05BA': 'о', '\u05B3': 'о', '\u05BB': 'у' };
+
+  /* ---------- Буквы ---------- */
+  const UNITS = {};
+  const UNIT_LIST = D.UNITS.map(r => {
+    const u = { k: r[0], ch: r[1], ru: r[2], s: r[3], he: r[4], exHe: r[5], tip: r[6], silent: r[3] === '' };
+    UNITS[u.k] = u; return u;
+  });
+  const BASE = { 'א': 'alef', 'ג': 'gimel', 'ד': 'dalet', 'ה': 'he', 'ו': 'vav', 'ז': 'zayin', 'ח': 'het', 'ט': 'tet', 'י': 'yod', 'ל': 'lamed', 'מ': 'mem', 'נ': 'nun', 'ס': 'samech', 'ע': 'ayin', 'צ': 'tsadi', 'ק': 'kof', 'ר': 'resh', 'ת': 'tav', 'ך': 'chafS', 'ם': 'memS', 'ן': 'nunS', 'ף': 'feS', 'ץ': 'tsadiS' };
+  const soundLabel = u => u.silent ? 'не звучит' : 'звук ' + u.s;
+
+  /* первая буква слова и её звук (вычисляется по огласовкам) */
+  function firstUnit(h) {
+    const c = h[0];
+    let marks = '';
+    for (let i = 1; i < h.length && MARK1.test(h[i]); i++) marks += h[i];
+    let k;
+    if (c === 'ב') k = marks.includes(DAGESH) ? 'bet' : 'vet';
+    else if (c === 'כ') k = marks.includes(DAGESH) ? 'kaf' : 'chaf';
+    else if (c === 'פ') k = marks.includes(DAGESH) ? 'pe' : 'fe';
+    else if (c === 'ש') k = marks.includes(SIN_DOT) ? 'sin' : 'shin';
+    else k = BASE[c];
+    const u = UNITS[k];
+    if (!u) return null;
+    let vowel = '';
+    if (u.silent) {
+      for (const m of marks) if (VOWEL_SND[m]) vowel = VOWEL_SND[m];
+      if (!vowel && h[marks.length + 1] === 'ו') {
+        const nm = h[marks.length + 2];
+        vowel = nm === '\u05B9' ? 'о' : nm === DAGESH ? 'у' : '';
+      }
+      if (!vowel && h[marks.length + 1] === 'י') vowel = 'и';
+      if (vowel === 'е') vowel = 'э';
+    }
+    return { u, vowel };
+  }
+  function firstLine(w) {
+    const f = w.first; if (!f) return '';
+    const snd = f.u.silent ? ('сама не звучит, слышно «' + f.vowel + '»') : ('звук ' + f.u.s);
+    return '<span class="fl"><b class="he" lang="he">' + f.u.ch + '</b> ' + esc(f.u.ru) + ' — ' + esc(snd) + '</span>';
+  }
+
+  /* ---------- Слова ---------- */
+  const WORDS = {};
+  const LEVELS = {};
+  for (const id in D.WORDS) {
+    const [title, note, text] = D.WORDS[id];
+    const items = text.trim().split('\n').map(line => {
+      const p = line.split('|').map(s => s.trim());
+      const w = { pic: p[0], h: p[1], trRaw: p[2], tr: stress(p[2]), ru: p[3], p: p[4] || strip(p[1]), level: id };
+      w.id = 'w:' + w.h;
+      w.first = firstUnit(w.h);
+      w.letters = Array.from(w.p);
+      if (WORDS[w.id]) console.warn('duplicate word', w.id);
+      WORDS[w.id] = w;
+      return w;
+    });
+    LEVELS[id] = { id, type: 'words', title, note, items };
+  }
+  const byHe = {};
+  for (const id in WORDS) byHe[WORDS[id].h] = WORDS[id];
+
+  const PATH = [];
+  const STAGES = [];
+  for (const n of D.PATH) {
+    if (n.stage) { STAGES.push({ title: n.stage, nodes: [] }); continue; }
+    let L;
+    if (n.type === 'words') L = LEVELS[n.id];
+    else { L = Object.assign({}, n); LEVELS[n.id] = L; }
+    L.index = PATH.length;
+    PATH.push(L);
+    STAGES[STAGES.length - 1].nodes.push(L);
+  }
+  const idx = id => LEVELS[id].index;
+
+  /* ---------- Картинки ---------- */
+  const SVGS = {
+    table: '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="20" width="52" height="8" rx="3" fill="#b9773f"/><rect x="10" y="28" width="6" height="26" rx="2" fill="#8d5a2e"/><rect x="48" y="28" width="6" height="26" rx="2" fill="#8d5a2e"/><rect x="26" y="12" width="12" height="8" rx="2" fill="#7fb3ff"/></svg>'
+  };
+  function pic(w, cls) {
+    cls = cls || '';
+    if (w.pic.startsWith('c:')) return '<span class="pic sw ' + cls + '" style="background:' + esc(w.pic.slice(2)) + '"></span>';
+    if (w.pic.startsWith('svg:')) return '<span class="pic svg ' + cls + '">' + (SVGS[w.pic.slice(4)] || '') + '</span>';
+    return '<span class="pic ' + cls + '" aria-hidden="true">' + w.pic + '</span>';
+  }
+  const heSpan = (s, cls) => '<span class="he ' + (cls || '') + '" lang="he" dir="rtl">' + esc(s) + '</span>';
+
+  /* ---------- Состояние ---------- */
+  const KEY = 'alef.v1';
+  const fresh = () => ({ v: 1, name: '', xp: 0, streak: { last: '', n: 0 }, levels: {}, items: {}, settings: { plain: true, translit: true, sound: true, rate: 0.8, unlockAll: false } });
+  let S = fresh();
+  function load(extra) {
+    let raw = null;
+    try { raw = localStorage.getItem(KEY); } catch (e) { }
+    let data = null;
+    try { data = raw ? JSON.parse(raw) : null; } catch (e) { }
+    if (!data && extra && extra.S) data = extra.S;
+    if (data) { const f = fresh(); S = Object.assign(f, data); S.settings = Object.assign(f.settings, data.settings || {}); S.streak = Object.assign(f.streak, data.streak || {}); }
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { } }
+  const dayNum = d => { d = d || new Date(); return Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())) / 864e5); };
+  const today = () => dayNum();
+  const BOX_DAYS = [0, 1, 2, 4, 8, 16, 32];
+  function srs(id, ok) {
+    let it = S.items[id];
+    if (!it) it = S.items[id] = { b: 0, d: today() };
+    if (ok) it.b = Math.min(6, it.b + 1); else it.b = Math.max(0, it.b - 2);
+    it.d = today() + BOX_DAYS[it.b];
+  }
+  function introduce(id) { if (!S.items[id]) S.items[id] = { b: 0, d: today() + 1 }; }
+  const dueIds = () => Object.keys(S.items).filter(id => S.items[id].d <= today() && (WORDS[id] || UNITS[id.slice(2)]));
+  function bumpStreak() {
+    const t = today();
+    if (S.streak.last === t) return;
+    S.streak.n = S.streak.last === t - 1 ? S.streak.n + 1 : 1;
+    S.streak.last = t;
+  }
+  const done = id => !!S.levels[id];
+  const unlocked = L => S.settings.unlockAll || L.index === 0 || done(PATH[L.index - 1].id);
+  const nextLevel = () => PATH.find(L => !done(L.id) && unlocked(L));
+
+  /* что уже знакомо ученице (для выбора упражнений) */
+  function knownUnits(uptoIndex) {
+    const set = new Set();
+    for (const L of PATH) {
+      if (L.index > uptoIndex && !done(L.id)) continue;
+      if (L.type === 'letters') L.units.forEach(k => set.add(k));
+    }
+    return set;
+  }
+  const vowelsKnown = i => done('V1') || i > idx('V1');
+  const allLettersKnown = i => done('L7') || i > idx('L7');
+  function learnedWords(uptoIndex) {
+    const out = [];
+    for (const L of PATH) if (L.type === 'words' && (done(L.id) || L.index <= uptoIndex)) out.push(...L.items);
+    return out;
+  }
+
+  /* ---------- Голос ---------- */
+  const TTS = { ok: typeof window.speechSynthesis !== 'undefined' && typeof window.SpeechSynthesisUtterance !== 'undefined', voice: null, warned: false };
+  function pickVoice() {
+    if (!TTS.ok) return;
+    try {
+      const vs = speechSynthesis.getVoices() || [];
+      TTS.voice = vs.find(v => /^he[-_]?IL/i.test(v.lang)) || vs.find(v => /^(he|iw)\b/i.test(v.lang) || /^(he|iw)[-_]/i.test(v.lang)) || null;
+    } catch (e) { TTS.voice = null; }
+  }
+  if (TTS.ok) { pickVoice(); try { speechSynthesis.addEventListener('voiceschanged', pickVoice); } catch (e) { } }
+  function speak(text) {
+    if (!S.settings.sound) return;
+    if (!TTS.ok) { toast('В этом окне голос недоступен. Открой игру в обычном браузере: Safari или Chrome.'); return; }
+    try {
+      if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      if (TTS.voice) { u.voice = TTS.voice; u.lang = TTS.voice.lang; } else u.lang = 'he-IL';
+      u.rate = S.settings.rate;
+      speechSynthesis.speak(u);
+      try { speechSynthesis.resume(); } catch (e) { }
+      if (!TTS.voice && !TTS.warned) { TTS.warned = true; toast('Голоса для иврита на этом устройстве не нашлось. Его можно добавить в настройках телефона: «Язык и речь».'); }
+    } catch (e) { toast('Голос не включился. Проверь громкость.'); }
+  }
+  const sayBtn = text => '<button class="say" data-say="' + esc(text) + '" aria-label="Послушать">🔊</button>';
+
+  /* ---------- Звуки ответа ---------- */
+  let AC = null;
+  function beep(ok) {
+    if (!S.settings.sound) return;
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state === 'suspended') AC.resume();
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = 'sine'; o.frequency.value = ok ? 880 : 220;
+      if (ok) o.frequency.setValueAtTime(660, AC.currentTime), o.frequency.setValueAtTime(990, AC.currentTime + 0.08);
+      g.gain.setValueAtTime(0.0001, AC.currentTime); g.gain.exponentialRampToValueAtTime(0.15, AC.currentTime + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 0.25);
+      o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + 0.27);
+    } catch (e) { }
+  }
+
+  let toastT = 0;
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 4200); }
+
+  /* ---------- Шапка ---------- */
+  function renderTop() {
+    const words = Object.keys(S.items).filter(k => k.startsWith('w:')).length;
+    $('#stats').innerHTML = '<span title="Слов в копилке">📚 ' + words + '</span><span title="Дней подряд">🔥 ' + (S.streak.n || 0) + '</span><span title="Очки">⭐ ' + S.xp + '</span>';
+  }
+
+  /* ---------- Главная ---------- */
+  function nodeIcon(L) {
+    if (L.type === 'letters') return '<span class="he" lang="he">' + L.units.filter(k => !['vet', 'chaf', 'fe', 'sin'].includes(k)).map(k => UNITS[k].ch.replace(MARK_RE, '')).join('') + '</span>';
+    if (L.type === 'vowels') return '<span class="he" lang="he">בָּ בִּ</span>';
+    if (L.type === 'reading') return '📖';
+    if (L.type === 'similar') return '<span class="he" lang="he">ב כ</span>';
+    return L.items[0].pic.startsWith('c:') ? '🎨' : L.items[0].pic;
+  }
+  const levelTitle = L => L.type === 'words' ? L.title : L.title;
+  const starsHtml = n => '<span class="stars">' + [1, 2, 3].map(i => i <= n ? '★' : '☆').join('') + '</span>';
+
+  function home() {
+    stopLesson();
+    renderTop();
+    const nx = nextLevel();
+    const due = dueIds().length;
+    const greet = S.name ? 'Привет, ' + esc(S.name) + '!' : 'Иврит с нуля';
+    let h = '<section class="hero"><div class="hero-in">' +
+      '<h1>' + greet + '</h1>' +
+      '<p class="lead">' + (nx ? 'Следующий шаг: <b>' + esc(levelTitle(nx)) + '</b>' : 'Все уровни пройдены. Повторяй слова, чтобы они не забывались.') + '</p>' +
+      '<div class="cta">' + (nx ? '<button class="big" data-go="' + nx.id + '">Продолжить</button>' : '') +
+      '<button class="big alt" data-act="review">Повторить' + (due ? ' · ' + due : '') + '</button></div>' +
+      '<nav class="tools"><button data-act="alphabet">Алфавит</button><button data-act="dict">Мои слова</button><button data-act="settings">Настройки</button></nav>' +
+      '</div></section><section class="path">';
+    for (const st of STAGES) {
+      h += '<h2>' + esc(st.title) + '</h2><ol class="nodes">';
+      for (const L of st.nodes) {
+        const open = unlocked(L), lv = S.levels[L.id];
+        const cur = nx && nx.id === L.id;
+        h += '<li class="node' + (open ? '' : ' locked') + (cur ? ' cur' : '') + (lv ? ' done' : '') + '"><button ' + (open ? 'data-go="' + L.id + '"' : 'disabled') + '>' +
+          '<span class="ic">' + nodeIcon(L) + '</span><span class="nt">' + esc(levelTitle(L)) +
+          (L.type === 'words' ? '<small>' + L.items.length + ' слов</small>' : '') + '</span>' +
+          (lv ? starsHtml(lv.stars) : open ? '<span class="go">▶</span>' : '<span class="lock">🔒</span>') + '</button></li>';
+      }
+      h += '</ol>';
+    }
+    h += '<p class="soon">Новые темы будут добавляться сюда же, а пройденные уровни и слова сохранятся.</p></section>';
+    app.innerHTML = h;
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Карточки знакомства ---------- */
+  function unitCard(u) {
+    const ex = byHe[u.exHe];
+    let h = '<div class="card ucard"><div class="glyph he" lang="he">' + u.ch + '</div>' +
+      '<div class="uname">' + esc(u.ru) + ' <span class="he small" lang="he">' + esc(u.he) + '</span></div>' +
+      '<div class="usnd">' + esc(u.silent ? 'сама не звучит' : 'звук ' + u.s) + '</div>' +
+      '<p class="tip">' + esc(u.tip) + '</p>';
+    if (ex) {
+      const starts = ex.first && ex.first.u.k === u.k;
+      h += '<div class="ex">' + pic(ex, 'mid') + '<div>' + heSpan(ex.h, 'exw') + sayBtn(ex.p) + '<div class="tr">' + esc(ex.tr) + ' — ' + esc(ex.ru) + '</div>' +
+        (starts ? '' : '<div class="mut">буква внутри слова</div>') + '</div></div>';
+    }
+    return h + '</div>';
+  }
+  function wordCard(w) {
+    return '<div class="card wcard">' + pic(w, 'huge') +
+      '<div class="hew">' + heSpan(w.h) + sayBtn(w.p) + '</div>' +
+      (S.settings.plain && w.p !== w.h ? '<div class="plain">без огласовок: ' + heSpan(w.p) + '</div>' : '') +
+      (S.settings.translit ? '<div class="tr big">' + esc(w.tr) + '</div>' : '') +
+      '<div class="ru">' + esc(w.ru) + '</div>' +
+      '<div class="first">Первая буква: ' + firstLine(w) + '</div></div>';
+  }
+  function vowelCards() {
+    const ex = ['בּ', 'מ', 'ל', 'שׁ'];
+    const cards = D.VOWELS.map(v => {
+      const rows = v.marks.map((m, i) => '<div class="vrow"><span class="he vbig" lang="he">' + ex.map(c => c + m).join(' ') + '</span><span>' + esc(v.names[i]) + '</span></div>').join('');
+      const reads = ex.map(c => consSound(c) + v.snd).join(', ');
+      return '<div class="card vcard"><div class="vtitle">Звук «' + v.snd + '»</div>' + rows + '<div class="tr">' + esc(reads) + '</div>' + (v.extra ? '<p class="tip he-mix">' + esc(v.extra) + '</p>' : '') + '</div>';
+    });
+    cards.unshift('<div class="card vcard"><div class="vtitle">Огласовки</div><p class="tip">Буквы иврита — это почти одни согласные. Гласные пишут маленькими точками и чёрточками под буквой или над ней. Их называют <b>огласовки</b> (никуд).</p><div class="vrow"><span class="he vbig" lang="he">בָּ</span><span>бет + кама́ц = «ба»</span></div><p class="tip">Читаем всегда справа налево.</p></div>');
+    cards.push('<div class="card vcard"><div class="vtitle">Шва</div><div class="vrow"><span class="he vbig" lang="he">בְּ</span><span>шва</span></div><p class="tip">Две точки столбиком. Обычно гласной нет вообще, иногда звучит короткое «е»: בְּבַקָּשָׁה — бевакаша́.</p><p class="tip">Во взрослых книгах и газетах огласовки почти не ставят. Поэтому в игре слово показано и с ними, и без них.</p></div>');
+    return cards;
+  }
+  function similarCards() {
+    return D.SIMILAR.map(([ks, tip]) => '<div class="card scard"><div class="sim">' + ks.map(k => '<div><div class="glyph he" lang="he">' + UNITS[k].ch + '</div><div class="uname">' + esc(UNITS[k].ru) + '</div><div class="mut">' + esc(soundLabel(UNITS[k])) + '</div></div>').join('') + '</div><p class="tip">' + esc(tip) + '</p></div>');
+  }
+
+  /* ---------- Слоги ---------- */
+  const CONS_FOR_SYL = ['alef', 'bet', 'vet', 'gimel', 'dalet', 'he', 'zayin', 'het', 'tet', 'yod', 'kaf', 'chaf', 'lamed', 'mem', 'nun', 'samech', 'ayin', 'pe', 'fe', 'tsadi', 'kof', 'resh', 'shin', 'sin', 'tav'];
+  function consSound(ch) {
+    const k = ch[0] === 'ב' ? (ch.includes(DAGESH) ? 'bet' : 'vet') : ch[0] === 'כ' ? (ch.includes(DAGESH) ? 'kaf' : 'chaf') : ch[0] === 'פ' ? (ch.includes(DAGESH) ? 'pe' : 'fe') : ch[0] === 'ש' ? (ch.includes(SIN_DOT) ? 'sin' : 'shin') : BASE[ch[0]];
+    const u = UNITS[k];
+    if (!u || u.silent) return '';
+    return u.s === 'H' ? 'h' : u.s.toLowerCase();
+  }
+  function syllable(k, v, mi) {
+    const u = UNITS[k];
+    const base = u.ch; // уже с дагешем / точкой
+    const glyph = (base + v.marks[mi]).normalize('NFC');
+    let c = u.silent ? '' : (u.s === 'H' ? 'h' : u.s.toLowerCase());
+    let r;
+    if (c === 'й') r = 'й' + v.snd;
+    else if (!c) r = v.snd === 'е' ? 'э' : v.snd;
+    else r = c + v.snd;
+    return { glyph, read: r };
+  }
+  function randomSyllables(n, units) {
+    const out = [], seen = new Set();
+    let guard = 0;
+    while (out.length < n && guard++ < 500) {
+      const k = pick(units), v = pick(D.VOWELS), mi = rnd(v.marks.length);
+      const s = syllable(k, v, mi);
+      if (seen.has(s.glyph)) continue;
+      seen.add(s.glyph); out.push(s);
+    }
+    return out;
+  }
+
+  /* ---------- Вопросы ---------- */
+  function distractWords(w, pool, n, key) {
+    key = key || (x => x.h);
+    const used = new Set([key(w), w.pic, w.ru]);
+    const out = [];
+    for (const x of shuffle(pool)) {
+      if (out.length >= n) break;
+      if (x.id === w.id || used.has(key(x)) || used.has(x.pic) || used.has(x.ru)) continue;
+      used.add(key(x)); used.add(x.pic); used.add(x.ru); out.push(x);
+    }
+    return out;
+  }
+  function distractUnits(u, n, prefer) {
+    const pool = shuffle(UNIT_LIST.filter(x => x.k !== u.k && x.ch !== u.ch));
+    const pr = pool.filter(x => prefer && prefer.has(x.k));
+    const rest = pool.filter(x => !(prefer && prefer.has(x.k)));
+    return pr.concat(rest).slice(0, n);
+  }
+
+  function wordKinds(w, ctx) {
+    const ks = ['pic2he', 'he2pic'];
+    if (w.first && ctx.known.has(w.first.u.k)) ks.push('first');
+    if (ctx.vowels) ks.push('read', 'read');
+    if (ctx.all && !/\s/.test(w.p) && w.letters.length <= 7 && w.letters.length >= 2) ks.push('build', 'build');
+    if (TTS.ok && TTS.voice && S.settings.sound) ks.push('listen');
+    return ks;
+  }
+  function makeWordQ(w, kind, pool) {
+    const q = { item: w.id, kind, w };
+    if (kind === 'pic2he') {
+      const ds = distractWords(w, pool, 3);
+      q.prompt = pic(w, 'huge') + '<div class="ru">' + esc(w.ru) + '</div><div class="ask">Как это на иврите?</div>';
+      q.opts = shuffle([w].concat(ds)).map(x => ({ ok: x.id === w.id, html: heSpan(x.h, 'opt-he') + '<span class="hint">' + esc(x.tr) + '</span>' }));
+      q.hint = true;
+    } else if (kind === 'he2pic' || kind === 'listen') {
+      const ds = distractWords(w, pool, 3);
+      q.prompt = kind === 'listen'
+        ? '<button class="say huge-say" data-say="' + esc(w.p) + '">🔊</button><div class="ask">Послушай и выбери картинку</div>'
+        : '<div class="hew">' + heSpan(w.h, 'q-he') + sayBtn(w.p) + '</div><div class="ask">Что это значит?</div>';
+      q.opts = shuffle([w].concat(ds)).map(x => ({ ok: x.id === w.id, html: pic(x, 'opt-pic') + '<span class="opt-ru">' + esc(x.ru) + '</span>' }));
+      q.autoSay = kind === 'listen' ? w.p : null;
+    } else if (kind === 'first') {
+      const u = w.first.u;
+      const ds = distractUnits(u, 3, ctx_known);
+      q.prompt = pic(w, 'big') + '<div class="hew">' + heSpan(w.h, 'q-he') + sayBtn(w.p) + '</div><div class="ask">С какой буквы начинается слово?</div>';
+      q.opts = shuffle([u].concat(ds)).map(x => ({ ok: x.k === u.k, html: '<span class="he opt-glyph" lang="he">' + x.ch + '</span><span class="opt-ru">' + esc(x.ru) + '</span>' }));
+    } else if (kind === 'read') {
+      const ds = distractWords(w, pool, 3, x => x.tr);
+      q.prompt = '<div class="hew">' + heSpan(w.h, 'q-he') + '</div><div class="ask">Как это читается?</div>';
+      q.opts = shuffle([w].concat(ds)).map(x => ({ ok: x.id === w.id, html: '<span class="opt-tr">' + esc(x.tr) + '</span>' }));
+      q.after = w.p;
+    } else if (kind === 'build') {
+      const extra = shuffle('אבגדהוזחטיכלמנסעפצקרשת'.split('').filter(c => !w.letters.includes(c))).slice(0, w.letters.length > 4 ? 2 : 3);
+      q.prompt = pic(w, 'big') + '<div class="ru">' + esc(w.ru) + '</div><div class="tr">' + esc(w.tr) + '</div><div class="ask">Собери слово из букв (без огласовок)</div>';
+      q.build = { target: w.letters, tiles: shuffle(w.letters.concat(extra)) };
+    }
+    return q;
+  }
+  let ctx_known = new Set();
+
+  function makeUnitQ(u, kind, known) {
+    const q = { item: 'u:' + u.k, kind, u };
+    if (kind === 'lname') {
+      const ds = distractUnits(u, 3, known);
+      q.prompt = '<div class="glyph he q-glyph" lang="he">' + u.ch + '</div><div class="ask">Что это за буква?</div>';
+      q.opts = shuffle([u].concat(ds)).map(x => ({ ok: x.k === u.k, html: '<span class="opt-name">' + esc(x.ru) + '</span><span class="opt-ru">' + esc(soundLabel(x)) + '</span>' }));
+    } else if (kind === 'lfind') {
+      const ds = distractUnits(u, 3, known);
+      q.prompt = '<div class="ask big">Найди букву <b>' + esc(u.ru) + '</b></div><div class="mut">' + esc(soundLabel(u)) + '</div>';
+      q.opts = shuffle([u].concat(ds)).map(x => ({ ok: x.k === u.k, html: '<span class="he opt-glyph" lang="he">' + x.ch + '</span>' }));
+    } else if (kind === 'lword') {
+      const w = byHe[u.exHe];
+      const ds = distractUnits(u, 3, known);
+      q.prompt = pic(w, 'big') + '<div class="hew">' + heSpan(w.h, 'q-he') + sayBtn(w.p) + '</div><div class="tr">' + esc(w.tr) + ' — ' + esc(w.ru) + '</div><div class="ask">С какой буквы начинается слово?</div>';
+      q.opts = shuffle([u].concat(ds)).map(x => ({ ok: x.k === u.k, html: '<span class="he opt-glyph" lang="he">' + x.ch + '</span>' }));
+    }
+    return q;
+  }
+  function unitKinds(u) {
+    const ks = ['lname', 'lfind'];
+    const w = byHe[u.exHe];
+    if (w && w.first && w.first.u.k === u.k) ks.push('lword');
+    return ks;
+  }
+  function makeSylQ(units, reverse) {
+    const [s, ...rest] = randomSyllables(12, units);
+    const ds = [];
+    for (const x of rest) { if (ds.length >= 3) break; if (x.read !== s.read && !ds.some(d => d.read === x.read)) ds.push(x); }
+    const q = { kind: 'syl', item: null };
+    if (!reverse) {
+      q.prompt = '<div class="glyph he q-glyph" lang="he">' + s.glyph + '</div><div class="ask">Как читается слог?</div>';
+      q.opts = shuffle([s].concat(ds)).map(x => ({ ok: x.read === s.read, html: '<span class="opt-tr">' + esc(x.read) + '</span>' }));
+    } else {
+      q.prompt = '<div class="ask big">Найди слог «' + esc(s.read) + '»</div>';
+      q.opts = shuffle([s].concat(ds)).map(x => ({ ok: x.read === s.read, html: '<span class="he opt-glyph" lang="he">' + x.glyph + '</span>' }));
+    }
+    return q;
+  }
+  function makeSimilarQ(group, known) {
+    const u = UNITS[pick(group)];
+    const others = group.filter(k => k !== u.k).map(k => UNITS[k]);
+    const more = distractUnits(u, 4, known).filter(x => !group.includes(x.k));
+    const ds = others.concat(more).slice(0, 3);
+    const q = { kind: 'lname', item: 'u:' + u.k, u };
+    q.prompt = '<div class="glyph he q-glyph" lang="he">' + u.ch + '</div><div class="ask">Какая это буква?</div>';
+    q.opts = shuffle([u].concat(ds)).map(x => ({ ok: x.k === u.k, html: '<span class="opt-name">' + esc(x.ru) + '</span><span class="opt-ru">' + esc(soundLabel(x)) + '</span>' }));
+    return q;
+  }
+
+  function spread(qs) {
+    // не ставить один и тот же предмет два раза подряд
+    const out = [];
+    let pool = shuffle(qs);
+    while (pool.length) {
+      let i = pool.findIndex(q => !out.length || !q.item || q.item !== out[out.length - 1].item);
+      if (i < 0) i = 0;
+      out.push(pool.splice(i, 1)[0]);
+    }
+    return out;
+  }
+
+  function buildLesson(L) {
+    const i = L.index;
+    const known = knownUnits(i);
+    ctx_known = known;
+    const ctx = { known, vowels: vowelsKnown(i), all: allLettersKnown(i) };
+    const cards = [], qs = [];
+    if (L.type === 'letters') {
+      L.units.forEach(k => known.add(k));
+      for (const k of L.units) {
+        const u = UNITS[k];
+        cards.push(unitCard(u));
+        const ks = shuffle(unitKinds(u));
+        qs.push(makeUnitQ(u, ks[0], known), makeUnitQ(u, ks[1], known));
+        if (ks[2]) qs.push(makeUnitQ(u, ks[2], known));
+      }
+    } else if (L.type === 'words') {
+      const pool = learnedWords(i);
+      for (const w of L.items) {
+        cards.push(wordCard(w));
+        const ks = shuffle(Array.from(new Set(wordKinds(w, ctx))));
+        qs.push(makeWordQ(w, ks[0], pool));
+        if (Math.random() < 0.7) qs.push(makeWordQ(w, ks[1], pool));
+      }
+    } else if (L.type === 'vowels') {
+      cards.push(...vowelCards());
+      for (let j = 0; j < 14; j++) qs.push(makeSylQ(CONS_FOR_SYL, j % 3 === 2));
+    } else if (L.type === 'reading') {
+      cards.push('<div class="card vcard"><div class="vtitle">Читаем сами</div><p class="tip">Теперь ты знаешь все буквы и огласовки. Попробуй прочитать слоги, а потом слова, которые уже учила. Транскрипцию в этом уровне не показываем.</p><div class="vrow"><span class="he vbig" lang="he">שָׁלוֹם</span><span>ша + лом = шало́м</span></div></div>');
+      for (let j = 0; j < 6; j++) qs.push(makeSylQ(CONS_FOR_SYL, j % 2 === 1));
+      const pool = learnedWords(i);
+      const simple = shuffle(pool.filter(w => !/\s/.test(w.p))).slice(0, 10);
+      for (const w of simple) qs.push(makeWordQ(w, 'read', pool));
+    } else if (L.type === 'similar') {
+      cards.push(...similarCards());
+      for (const [g] of D.SIMILAR) { qs.push(makeSimilarQ(g, known), makeSimilarQ(g, known)); }
+    }
+    return { L, cards, qs: L.type === 'vowels' ? qs : spread(qs) };
+  }
+
+  function buildReview(extra) {
+    let ids = dueIds();
+    if (extra || !ids.length) ids = Object.keys(S.items).filter(id => WORDS[id] || UNITS[id.slice(2)]);
+    ids = shuffle(ids).sort((a, b) => S.items[a].d - S.items[b].d).slice(0, 12);
+    const last = PATH.length - 1;
+    const known = knownUnits(last);
+    ctx_known = known;
+    const ctx = { known, vowels: done('V1'), all: done('L7') };
+    const pool = learnedWords(-1);
+    const fullPool = pool.length >= 8 ? pool : Object.values(WORDS);
+    const qs = ids.map(id => {
+      if (WORDS[id]) { const w = WORDS[id]; return makeWordQ(w, pick(wordKinds(w, ctx)), fullPool); }
+      const u = UNITS[id.slice(2)]; return makeUnitQ(u, pick(unitKinds(u)), known);
+    });
+    return { L: null, review: true, cards: [], qs: spread(qs) };
+  }
+
+  /* ---------- Урок ---------- */
+  let R = null; // текущий урок
+  function stopLesson() { R = null; document.body.classList.remove('in-lesson'); }
+
+  function startLevel(id) {
+    const L = LEVELS[id];
+    if (!L || !unlocked(L)) return;
+    R = Object.assign(buildLesson(L), { ci: 0, qi: 0, wrong: 0, total: 0, missed: [], answered: false, requeued: new Set() });
+    document.body.classList.add('in-lesson');
+    showCard();
+  }
+  function startReview(extra) {
+    if (!Object.keys(S.items).length) { toast('Сначала пройди первый уровень, тогда будет что повторять.'); return; }
+    R = Object.assign(buildReview(extra), { ci: 0, qi: 0, wrong: 0, total: 0, missed: [], answered: false, requeued: new Set() });
+    document.body.classList.add('in-lesson');
+    showQ();
+  }
+  function lessonBar(label, frac) {
+    return '<div class="lbar"><button class="x" data-act="home" aria-label="Выйти">✕</button><div class="prog"><i style="width:' + Math.round(frac * 100) + '%"></i></div><span class="ll">' + esc(label) + '</span></div>';
+  }
+
+  function showCard() {
+    const n = R.cards.length;
+    const L = R.L;
+    app.innerHTML = lessonBar('Знакомство ' + (R.ci + 1) + '/' + n, (R.ci + 1) / (n + 1)) +
+      '<section class="stage">' + (R.ci === 0 && L.note ? '<p class="note">' + esc(L.note) + '</p>' : '') + R.cards[R.ci] +
+      '<div class="nav">' + (R.ci > 0 ? '<button class="ghost" data-act="prev">Назад</button>' : '<span></span>') +
+      '<button class="big" data-act="next">' + (R.ci < n - 1 ? 'Дальше' : 'К заданиям') + '</button></div></section>';
+    window.scrollTo(0, 0);
+    if (L.type === 'words') { const w = L.items[R.ci]; if (w) autoSpeak(w.p); }
+  }
+  function autoSpeak(t) { if (S.settings.sound && TTS.ok && TTS.voice) setTimeout(() => speak(t), 250); }
+
+  function showQ() {
+    const q = R.qs[R.qi];
+    R.answered = false; R.hinted = false;
+    let body;
+    if (q.build) {
+      body = '<div class="slots he" lang="he" dir="rtl">' + q.build.target.map(() => '<span class="slot"></span>').join('') + '</div>' +
+        '<div class="tiles">' + q.build.tiles.map((c, i) => '<button class="tile he" lang="he" data-tile="' + i + '">' + esc(c) + '</button>').join('') + '</div>';
+      q.pos = 0; q.miss = false;
+    } else {
+      body = '<div class="opts' + (q.opts.length && q.opts[0].html.includes('opt-pic') ? ' picopts' : '') + '">' + q.opts.map((o, i) => '<button class="opt" data-opt="' + i + '">' + o.html + '</button>').join('') + '</div>' +
+        (q.hint ? '<button class="ghost hintb" data-act="hint">Подсказка: показать транскрипцию</button>' : '');
+    }
+    app.innerHTML = lessonBar((R.review ? 'Повторение ' : 'Задание ') + (R.qi + 1) + '/' + R.qs.length, (R.qi + (R.cards.length ? 1 : 0)) / (R.qs.length + 1)) +
+      '<section class="stage q">' + '<div class="prompt">' + q.prompt + '</div>' + body + '<div id="fb" class="fb"></div></section>';
+    window.scrollTo(0, 0);
+    if (q.autoSay) setTimeout(() => speak(q.autoSay), 300);
+  }
+
+  function answer(ok, q) {
+    if (R.answered) return;
+    R.answered = true;
+    R.total++;
+    if (q.item) srs(q.item, ok && !R.hinted);
+    if (ok) { S.xp += R.hinted ? 5 : 10; beep(true); }
+    else {
+      R.wrong++; beep(false);
+      if (q.item && !R.requeued.has(q.item)) {
+        R.requeued.add(q.item);
+        const copy = rebuild(q);
+        if (copy) R.qs.push(copy);
+        if (!R.missed.includes(q.item)) R.missed.push(q.item);
+      }
+    }
+    if (R.hinted && ok) R.wrong += 0.5;
+    save(); renderTop();
+    const fb = $('#fb');
+    let extra = '';
+    if (q.w) extra = '<div class="fbw">' + pic(q.w, 'sm') + heSpan(q.w.h) + ' <span class="tr">' + esc(q.w.tr) + '</span> — ' + esc(q.w.ru) + '</div>';
+    else if (q.u) extra = '<div class="fbw"><span class="he fbg" lang="he">' + q.u.ch + '</span> ' + esc(q.u.ru) + ' — ' + esc(soundLabel(q.u)) + '</div>';
+    fb.className = 'fb on ' + (ok ? 'good' : 'bad');
+    fb.innerHTML = '<b>' + (ok ? pick(['Верно!', 'Отлично!', 'Да!', 'Молодец!', 'Точно!']) : 'Не совсем.') + '</b>' + extra + '<button class="big" data-act="cont">Дальше</button>';
+    if (q.after || (q.w && q.kind !== 'listen')) setTimeout(() => { if (ok || q.kind === 'read') speak(q.w.p); }, 150);
+    const b = fb.querySelector('button'); if (b) b.focus({ preventScroll: true });
+  }
+  function rebuild(q) {
+    try {
+      if (q.w) { const pool = learnedWords(R.L ? R.L.index : PATH.length - 1); return makeWordQ(q.w, q.kind, pool.length >= 4 ? pool : Object.values(WORDS)); }
+      if (q.u && q.kind) return makeUnitQ(q.u, q.kind === 'lname' || q.kind === 'lfind' || q.kind === 'lword' ? q.kind : 'lname', ctx_known);
+    } catch (e) { }
+    return null;
+  }
+
+  function finish() {
+    const L = R.L;
+    const q = Math.max(1, R.qs.length);
+    const w = R.wrong;
+    const stars = w <= 1 ? 3 : w <= q * 0.25 ? 2 : 1;
+    if (L) {
+      const prev = S.levels[L.id];
+      S.levels[L.id] = { stars: Math.max(stars, prev ? prev.stars : 0), at: today() };
+      if (L.type === 'words') L.items.forEach(x => introduce(x.id));
+      if (L.type === 'letters') L.units.forEach(k => introduce('u:' + k));
+      S.xp += 20 + stars * 10;
+    } else S.xp += 15;
+    bumpStreak(); save(); renderTop();
+    const missed = R.missed.map(id => WORDS[id] ? WORDS[id] : null).filter(Boolean);
+    const nx = nextLevel();
+    app.innerHTML = '<section class="stage result">' +
+      '<div class="bigstars">' + [1, 2, 3].map(i => '<span class="' + (L && i <= stars || !L ? 'on' : '') + '">★</span>').join('') + '</div>' +
+      '<h2>' + (L ? (stars === 3 ? 'Блестяще!' : stars === 2 ? 'Хорошо получилось!' : 'Уровень пройден!') : 'Повторение закончено!') + '</h2>' +
+      '<p class="lead">' + (L ? esc(levelTitle(L)) + ': ' : '') + 'ошибок ' + Math.round(w) + ' из ' + R.total + ' ответов.</p>' +
+      (missed.length ? '<div class="card"><div class="mut">Эти слова стоит повторить:</div>' + missed.map(x => '<div class="fbw">' + pic(x, 'sm') + heSpan(x.h) + ' <span class="tr">' + esc(x.tr) + '</span> — ' + esc(x.ru) + '</div>').join('') + '</div>' : '') +
+      '<div class="cta">' + (nx ? '<button class="big" data-go="' + nx.id + '">Дальше: ' + esc(levelTitle(nx)) + '</button>' : '') + '<button class="big alt" data-act="home">На карту</button>' +
+      (L ? '<button class="ghost" data-go="' + L.id + '">Пройти ещё раз</button>' : '') + '</div></section>';
+    document.body.classList.remove('in-lesson');
+    R = null;
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- Алфавит ---------- */
+  function alphabet() {
+    stopLesson();
+    let h = '<section class="page"><div class="ph"><button class="ghost" data-act="home">← Назад</button><h1>Алфавит</h1></div><p class="lead">22 буквы и 5 конечных форм. Нажми на букву, чтобы открыть её карточку.</p><div class="abc">';
+    for (const u of UNIT_LIST) {
+      const open = knownUnits(-1).has(u.k) || S.settings.unlockAll || true;
+      h += '<button class="abtn' + (S.items['u:' + u.k] ? ' got' : '') + '" data-unit="' + u.k + '"><span class="he" lang="he">' + u.ch + '</span><small>' + esc(u.ru) + '</small><small class="mut">' + esc(u.silent ? '—' : u.s) + '</small></button>';
+    }
+    h += '</div><div id="ucard"></div></section>';
+    app.innerHTML = h;
+  }
+
+  /* ---------- Словарь ---------- */
+  function dict() {
+    stopLesson();
+    const ids = Object.keys(S.items).filter(id => WORDS[id]);
+    app.innerHTML = '<section class="page"><div class="ph"><button class="ghost" data-act="home">← Назад</button><h1>Мои слова</h1></div>' +
+      (ids.length ? '<label class="srch"><span>Поиск</span><input id="q" type="search" placeholder="по-русски или на иврите" autocomplete="off"></label><p class="mut" id="cnt"></p><ul class="dl" id="dl"></ul>'
+        : '<p class="lead">Здесь появятся слова из пройденных уровней.</p>') + '</section>';
+    if (!ids.length) return;
+    const list = ids.map(id => WORDS[id]);
+    const draw = () => {
+      const f = ($('#q').value || '').trim().toLowerCase();
+      const rows = list.filter(w => !f || w.ru.toLowerCase().includes(f) || w.p.includes(strip(f)) || w.trRaw.toLowerCase().includes(f));
+      $('#cnt').textContent = 'Слов: ' + rows.length;
+      $('#dl').innerHTML = rows.map(w => {
+        const b = S.items[w.id].b;
+        return '<li>' + pic(w, 'sm') + '<span class="dw">' + heSpan(w.h) + '<span class="tr">' + esc(w.tr) + '</span></span><span class="dr">' + esc(w.ru) + '<span class="lvl" title="Насколько крепко запомнено">' + '●'.repeat(Math.min(5, b)) + '○'.repeat(Math.max(0, 5 - b)) + '</span></span>' + sayBtn(w.p) + '</li>';
+      }).join('');
+    };
+    $('#q').addEventListener('input', draw);
+    draw();
+  }
+
+  /* ---------- Настройки ---------- */
+  function settings() {
+    stopLesson();
+    const st = S.settings;
+    const voiceInfo = !TTS.ok ? 'В этом окне голос недоступен. Открой игру в Safari или Chrome.' : TTS.voice ? 'Голос для иврита: ' + esc(TTS.voice.name) + '.' : 'Голос для иврита пока не найден. Нажми «Проверить голос». Если тишина, добавь голос иврита в настройках устройства.';
+    app.innerHTML = '<section class="page"><div class="ph"><button class="ghost" data-act="home">← Назад</button><h1>Настройки</h1></div>' +
+      '<div class="card set">' +
+      '<label class="row"><span>Как тебя зовут?</span><input id="nm" type="text" maxlength="24" value="' + esc(S.name) + '" autocomplete="off"></label>' +
+      '<label class="row chk"><input type="checkbox" id="s-sound"' + (st.sound ? ' checked' : '') + '><span>Звук и голос</span></label>' +
+      '<label class="row"><span>Скорость голоса</span><select id="s-rate">' + [[0.6, 'медленно'], [0.8, 'спокойно'], [1, 'обычно']].map(([v, t]) => '<option value="' + v + '"' + (st.rate == v ? ' selected' : '') + '>' + t + '</option>').join('') + '</select></label>' +
+      '<p class="mut">' + voiceInfo + '</p><button class="ghost" data-act="testvoice">Проверить голос</button>' +
+      '<label class="row chk"><input type="checkbox" id="s-tr"' + (st.translit ? ' checked' : '') + '><span>Транскрипция на карточках</span></label>' +
+      '<label class="row chk"><input type="checkbox" id="s-plain"' + (st.plain ? ' checked' : '') + '><span>Показывать слово и без огласовок</span></label>' +
+      '<label class="row chk"><input type="checkbox" id="s-all"' + (st.unlockAll ? ' checked' : '') + '><span>Открыть все уровни</span></label>' +
+      '</div>' +
+      '<div class="card set"><h3>Перенести прогресс</h3><p class="mut">Прогресс хранится только на этом устройстве. Чтобы продолжить на другом, скопируй код и вставь его там.</p>' +
+      '<textarea id="code" rows="3" spellcheck="false" placeholder="Сюда можно вставить код"></textarea>' +
+      '<div class="cta"><button class="ghost" data-act="mkcode">Показать мой код</button><button class="ghost" data-act="copycode">Скопировать</button><button class="ghost" data-act="usecode">Загрузить код</button></div></div>' +
+      '<div class="card set"><h3>Начать заново</h3><p class="mut">Сотрёт все звёзды и слова на этом устройстве.</p><button class="ghost danger" data-act="reset">Стереть прогресс</button><div id="rs"></div></div></section>';
+    const bind = (id, fn) => $(id).addEventListener('change', fn);
+    $('#nm').addEventListener('input', e => { S.name = e.target.value.trim(); save(); });
+    bind('#s-sound', e => { st.sound = e.target.checked; save(); });
+    bind('#s-rate', e => { st.rate = parseFloat(e.target.value); save(); });
+    bind('#s-tr', e => { st.translit = e.target.checked; save(); });
+    bind('#s-plain', e => { st.plain = e.target.checked; save(); });
+    bind('#s-all', e => { st.unlockAll = e.target.checked; save(); });
+  }
+  const toCode = () => btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+  function fromCode(c) {
+    const data = JSON.parse(decodeURIComponent(escape(atob(c.trim()))));
+    if (!data || typeof data !== 'object' || !data.items) throw new Error('bad');
+    const f = fresh(); S = Object.assign(f, data); S.settings = Object.assign(f.settings, data.settings || {}); save();
+  }
+
+  /* ---------- События ---------- */
+  document.addEventListener('click', e => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.dataset.say !== undefined) { speak(t.dataset.say); return; }
+    if (t.dataset.go) { startLevel(t.dataset.go); return; }
+    if (t.dataset.unit) { const u = UNITS[t.dataset.unit]; $('#ucard').innerHTML = unitCard(u); $('#ucard').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+    if (t.dataset.opt !== undefined && R && !R.answered) {
+      const q = R.qs[R.qi], o = q.opts[+t.dataset.opt];
+      const btns = app.querySelectorAll('.opt');
+      btns.forEach((b, i) => { b.disabled = true; if (q.opts[i].ok) b.classList.add('right'); });
+      if (!o.ok) t.classList.add('wrong');
+      app.querySelectorAll('.hint').forEach(x => x.classList.add('show'));
+      answer(o.ok, q); return;
+    }
+    if (t.dataset.tile !== undefined && R && !R.answered) {
+      const q = R.qs[R.qi], c = q.build.tiles[+t.dataset.tile];
+      if (c === q.build.target[q.pos]) {
+        t.disabled = true; t.classList.add('used');
+        app.querySelectorAll('.slot')[q.pos].textContent = c;
+        q.pos++;
+        if (q.pos === q.build.target.length) answer(!q.miss, q);
+      } else { q.miss = true; t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); beep(false); }
+      return;
+    }
+    const a = t.dataset.act;
+    if (!a) return;
+    if (a === 'home') home();
+    else if (a === 'review') startReview(false);
+    else if (a === 'alphabet') alphabet();
+    else if (a === 'dict') dict();
+    else if (a === 'settings') settings();
+    else if (a === 'next') { if (R.ci < R.cards.length - 1) { R.ci++; showCard(); } else showQ(); }
+    else if (a === 'prev') { if (R.ci > 0) { R.ci--; showCard(); } }
+    else if (a === 'cont') { R.qi++; if (R.qi < R.qs.length) showQ(); else finish(); }
+    else if (a === 'hint') { R.hinted = true; app.querySelectorAll('.hint').forEach(x => x.classList.add('show')); t.remove(); }
+    else if (a === 'testvoice') { pickVoice(); speak('שלום, מה נשמע?'); setTimeout(settings, 1200); }
+    else if (a === 'mkcode') { $('#code').value = toCode(); }
+    else if (a === 'copycode') { const v = $('#code').value || toCode(); $('#code').value = v; try { navigator.clipboard.writeText(v).then(() => toast('Код скопирован.'), () => { $('#code').select(); toast('Выдели код и скопируй вручную.'); }); } catch (err) { $('#code').select(); toast('Выдели код и скопируй вручную.'); } }
+    else if (a === 'usecode') { try { fromCode($('#code').value); toast('Прогресс загружен.'); home(); } catch (err) { toast('Код не подошёл. Проверь, что он скопирован целиком.'); } }
+    else if (a === 'reset') { $('#rs').innerHTML = '<p>Точно стереть всё?</p><button class="ghost danger" data-act="reset2">Да, стереть</button>'; }
+    else if (a === 'reset2') { S = fresh(); save(); toast('Прогресс стёрт.'); home(); }
+  });
+  document.addEventListener('keydown', e => {
+    if (!R) return;
+    if (e.key === 'Enter') { const b = app.querySelector('#fb.on button, .nav .big'); if (b && document.activeElement.tagName !== 'BUTTON') { b.click(); e.preventDefault(); } }
+    if (/^[1-4]$/.test(e.key) && !R.answered) { const b = app.querySelectorAll('.opt')[+e.key - 1]; if (b) b.click(); }
+  });
+
+  /* ---------- Запуск ---------- */
+  const H = window.claude && window.claude.hot;
+  function start(d) {
+    load(d || {});
+    if (H && H.snapshot) { try { H.snapshot(() => ({ S })); } catch (e) { } }
+    home();
+  }
+  if (H && H.ready) H.ready(start); else start((H && H.data) || {});
+
+  window.__ALEF = { WORDS, UNITS, LEVELS, PATH, firstUnit, strip, syllable, buildLesson, buildReview, S: () => S, startLevel, home };
+}
+
+</script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:' && !/claude/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(function () { });</script>
+</body>
+</html>
